@@ -8,6 +8,23 @@ const baseDeck: StudyCard[] = [
   { id: '1', spanish: 'la manzana', english: 'the apple' },
   { id: '2', spanish: 'el libro', english: 'the book' },
   { id: '3', spanish: 'la casa', english: 'the house' },
+  { id: '4', spanish: 'el perro', english: 'the dog' },
+  { id: '5', spanish: 'la gata', english: 'the cat' },
+  { id: '6', spanish: 'la escuela', english: 'the school' },
+  { id: '7', spanish: 'el coche', english: 'the car' },
+  { id: '8', spanish: 'la mesa', english: 'the table' },
+  { id: '9', spanish: 'la silla', english: 'the chair' },
+  { id: '10', spanish: 'el agua', english: 'the water' },
+  { id: '11', spanish: 'la ventana', english: 'the window' },
+  { id: '12', spanish: 'la puerta', english: 'the door' },
+  { id: '13', spanish: 'el zapato', english: 'the shoe' },
+  { id: '14', spanish: 'la camisa', english: 'the shirt' },
+  { id: '15', spanish: 'la ciudad', english: 'the city' },
+  { id: '16', spanish: 'el árbol', english: 'the tree' },
+  { id: '17', spanish: 'la noche', english: 'the night' },
+  { id: '18', spanish: 'el día', english: 'the day' },
+  { id: '19', spanish: 'la familia', english: 'the family' },
+  { id: '20', spanish: 'el trabajo', english: 'the work' },
 ]
 
 function shuffleDeck(cards: StudyCard[]): StudyCard[] {
@@ -15,7 +32,9 @@ function shuffleDeck(cards: StudyCard[]): StudyCard[] {
 }
 
 export function StudyPage() {
-  const [deck, setDeck] = useState<StudyCard[]>(() => shuffleDeck(baseDeck))
+  // Each session should consist of 10 random Spanish phrases selected from the pool
+  const sessionSize = 10
+  const [deck, setDeck] = useState<StudyCard[]>(() => shuffleDeck(baseDeck).slice(0, sessionSize))
   const [index, setIndex] = useState(0)
   const [sessionComplete, setSessionComplete] = useState(false)
   const [stats, setStats] = useState({ studied: 0, correct: 0, incorrect: 0 })
@@ -40,7 +59,7 @@ export function StudyPage() {
   }
 
   const handleRestart = () => {
-    setDeck(shuffleDeck(baseDeck))
+    setDeck(shuffleDeck(baseDeck).slice(0, sessionSize))
     setIndex(0)
     setSessionComplete(false)
     setStats({ studied: 0, correct: 0, incorrect: 0 })
