@@ -3,12 +3,15 @@ import { useState } from 'react'
 export interface FlashcardProps {
   spanish: string
   english: string
+  onMarked?: (result: 'correct' | 'incorrect') => void
 }
 
-export function Flashcard({ spanish, english }: FlashcardProps) {
+export function Flashcard({ spanish, english, onMarked }: FlashcardProps) {
   const [flipped, setFlipped] = useState(false)
+  const [answered, setAnswered] = useState(false)
 
   const handleFlip = () => {
+    if (answered) return
     setFlipped((prev) => !prev)
   }
 
@@ -28,14 +31,24 @@ export function Flashcard({ spanish, english }: FlashcardProps) {
         <button
           type="button"
           className="answer-button answer-button--correct"
-          disabled={!flipped}
+          disabled={!flipped || answered}
+          onClick={() => {
+            if (!flipped || answered) return
+            onMarked?.('correct')
+            setAnswered(true)
+          }}
         >
           Correct
         </button>
         <button
           type="button"
           className="answer-button answer-button--incorrect"
-          disabled={!flipped}
+          disabled={!flipped || answered}
+          onClick={() => {
+            if (!flipped || answered) return
+            onMarked?.('incorrect')
+            setAnswered(true)
+          }}
         >
           Incorrect
         </button>

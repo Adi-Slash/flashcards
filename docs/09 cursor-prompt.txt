@@ -1,0 +1,1 @@
+Analyse the codebase, identify issues and refactor it while preserving its behaviour. Follow clean coding principles and best practices. Refer to the rules provided.

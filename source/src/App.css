@@ -253,6 +253,39 @@
   color: #fecaca;
 }
 
+.session-complete {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.session-complete__text {
+  font-size: 1rem;
+  color: #cbd5f5;
+}
+
+.session-stats {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: #cbd5f5;
+}
+
+.session-stats__item strong {
+  color: #f9fafb;
+}
+
+.session-stats__item--correct strong {
+  color: #bbf7d0;
+}
+
+.session-stats__item--incorrect strong {
+  color: #fecaca;
+}
+
 .flashcard-wrapper {
   display: flex;
   flex-direction: column;
